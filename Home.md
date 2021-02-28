@@ -38,6 +38,7 @@ Mainnet-re történő deploy előtt a truffle-config.js fájlban a "bsc:{}" rés
 A deploy a 2_deploy_contracts.js fájlon keresztül történik. Itt kell megadni, hogy melyik contractokat milyen sorrendben szeretnénk deploy-olni és a konstruktorok kívánt értékeit is.
 
 Deploy az alábbi két parancs egyikével halytható végre.
+
 Mainnet
 ```sh
 truffle deploy --network bsc
