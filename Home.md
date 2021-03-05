@@ -16,13 +16,13 @@ Amire szükség van:
 - [Node.js](https://nodejs.org/)
 - Truffle
 
-A forráskód letöltése után le kell tölteni a dependency-ket is amihez az allábi parancsot kell végre halytani a projekt mappájában.
+A forráskód letöltése után le kell tölteni a dependency-ket is amihez az alábbi parancsot kell végre hajtani a projekt mappájában.
 ```sh
 npm install
 ```
 Ez minden szükséges fájlt letölt a node_modules mappába.
 
-A használathoz két tárcára van szükség egy Owner és egy Strategist. Az Owner az amelyik deploy-ol és felügyeli a contractokat amíg a Strategist a hatékony profitszerzésért felelős. Fontos, hogy a Strategis és az Owner külön entitás legyen biztonsági okokból.
+A használathoz két tárcára van szükség egy Owner és egy Strategist. Az Owner az amelyik deploy-ol és felügyeli a contractokat amíg a Strategist a hatékony profitszerzésért felelős. Fontos, hogy a Strategist és az Owner külön entitás legyen biztonsági okokból.
 
 A projekt magját 3 smart contract alkotja. A Controller, a Vault és a Strategy. Valamint egy script fájl ami segítségével a Strategist meghatározza a legjövedelmezőbb poolokat.
 - A Controller-ből minden körülmények között csak egy van és az köti össze a Strategy-ket a Vault-tal.
@@ -31,7 +31,7 @@ A projekt magját 3 smart contract alkotja. A Controller, a Vault és a Strategy
 
 Strategy váltáskor minden befektetett tőke az aktív Strategybe kerül. A jövőben tervezünk lehetőséget biztosítani több aktív Strategyre is amik között arányosan van elosztva a tőke.
 
-Deploy előtt letre kell hozni egy .secret fájlt a projekt mappájában amibe a 12 szóból álló MetaMask biztonsági kulcsot kell bemásolni. Különösen ode kell figyelni, hogy ez a fájl ne kerüljön ki publikus helyre mert akkor maga a tárca és minden benne tárolt tőke is veszélybe kerül.
+Deploy előtt létre kell hozni egy .secret fájlt a projekt mappájában amibe a 12 szóból álló MetaMask biztonsági kulcsot kell bemásolni. Különösen oda kell figyelni, hogy ez a fájl ne kerüljön ki publikus helyre mert akkor maga a tárca és minden benne tárolt tőke is veszélybe kerül.
 
 Mainnet-re történő deploy előtt a truffle-config.js fájlban a "bsc:{}" részen belül a "from:" mellett található címet át kell írni a kívánt Owner címére. A deploy erről a címről fog történni ezért fontos, hogy rendelkezzen elegendő fedezettel.
 
@@ -49,6 +49,6 @@ truffle deploy --network testnet
 ```
 Amennyiben azt az üzentet adja fel, hogy "Network is up to date" a parancs után oda kell írni, hogy `--reset`
 
-Deploy után a Vault-ot és legalább egy Strategy-t hozzá kell adni a Controller-hez. Erre csak az Owner képes. Ez után approve-olni kell a Strategy-t, hogy használható legyen. Erre csak a Strategist képes. Miután a Vault és legalább egy Strategy is hozzá lett adva, a cahangeStrategy-t legalább egyzser meg kell hívni. Ezek után az alkalmazás működőképes lesz. 
+Deploy után a Vault-ot és legalább egy Strategy-t hozzá kell adni a Controller-hez. Erre csak az Owner képes. Ez után approve-olni kell a Strategy-t, hogy használható legyen. Erre csak a Strategist képes. Miután a Vault és legalább egy Strategy is hozzá lett adva, a cahangeStrategy-t legalább egyszer meg kell hívni. Ezek után az alkalmazás működőképes lesz. 
 
 Ahhoz, hogy a script rendesen fusson az app/src/crypto_helper.js fájlon belül hozzá kell adni minden maphoz a megfelelő kulcs-érték párokat majd az index.js fájl pools változójához hozzá adni a megfelelő poolt reprezentáló kollekciót. Ez a folyamat a jövőben egy adatbázison keresztűl fog történni.
